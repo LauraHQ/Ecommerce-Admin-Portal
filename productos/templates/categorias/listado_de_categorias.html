@@ -1,0 +1,69 @@
+{% extends 'productos/base.html' %}
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Header de la Página -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Listado de Categorías</h2>
+            <p class="text-muted mb-0">Organiza y agrupa tus productos en diferentes categorías de inventario.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'crear_categoria' %}" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-plus-lg"></i>
+                <span>Crear Categoría</span>
+            </a>
+            <a href="{% url 'lista_productos' %}" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-arrow-left"></i>
+                <span>Volver a Productos</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabla de Categorías -->
+    <div class="modern-card">
+        <div class="table-responsive">
+            <table class="table modern-table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre de Categoría</th>
+                        <th>Descripción</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat in categorias %}
+                    <tr>
+                        <td class="text-muted fw-semibold">#{{ cat.id }}</td>
+                        <td>
+                            <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                                <i class="bi bi-folder-fill text-warning"></i>
+                                <span>{{ cat.nombre }}</span>
+                            </div>
+                        </td>
+                        <td class="text-secondary">{{ cat.descripcion|default:"Sin descripción" }}</td>
+                        <td>
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'editar_categoria' cat.id %}" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </a>
+                                <a href="{% url 'eliminar_categoria' cat.id %}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            <i class="bi bi-folder2-open fs-1 d-block mb-3 text-secondaryOpacity"></i>
+                            <span>No hay categorías registradas en el sistema.</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,177 @@
+/* ==========================================
+   PORTAFOLIO DJANGO ORM - HOJA DE ESTILOS
+   ========================================== */
+
+/* Variables y Paleta de Colores */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #e0e7ff;
+    --secondary-color: #64748b;
+    --secondary-hover: #475569;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --bg-base: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tipografía y Cuerpo */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+}
+
+/* Contenedor Personalizado con el ancho */
+.max-width-container {
+    max-width: 1100px;
+}
+
+/* Efectos de Texto y Degradados */
+.text-gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand-text {
+    background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navegación y Enlaces Activos */
+.active-nav-link {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-color) !important;
+    box-shadow: var(--shadow-sm);
+}
+.navbar-nav .nav-link {
+    color: var(--secondary-color);
+    transition: var(--transition);
+}
+.navbar-nav .nav-link:hover:not(.active-nav-link) {
+    color: var(--primary-color);
+    background-color: #f1f5f9;
+}
+
+/* Tarjetas y Contenedores */
+.modern-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    overflow: hidden;
+}
+.modern-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Botones */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: 0.6rem 1.2rem;
+    box-shadow: var(--shadow-sm);
+}
+.btn:hover {
+    transform: translateY(-1px);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+/* Tabla */
+.table-responsive-container {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+.modern-table {
+    margin-bottom: 0;
+}
+.modern-table th {
+    background-color: #f8fafc !important;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--border-color);
+}
+.modern-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+}
+.modern-table tbody tr {
+    transition: var(--transition);
+}
+.modern-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Distintivos de Estado */
+.badge-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.35em 0.8em;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.badge-active {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+.badge-inactive {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+/* Estilos de Entrada de Formularios  */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 0.6rem 0.9rem;
+    transition: var(--transition);
+    background-color: #fcfcfc;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    background-color: #ffffff;
+}
+
+/* Animaciones y Transiciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

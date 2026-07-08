@@ -1,0 +1,165 @@
+{% extends 'productos/base.html' %}
+{% load humanize %}
+{% block content %}
+<div class="animate-fade-in">
+    <!-- Header de la Página -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Catálogo de Productos</h2>
+            <p class="text-muted mb-0">Gestiona y consulta el inventario y precios de tus productos.</p>
+        </div>
+        <div>
+            <a href="{% url 'crear_producto' %}" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-plus-lg"></i>
+                <span>Crear Producto</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Filtros y Búsqueda -->
+    <div class="modern-card p-4 mb-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-12 col-md-5">
+                <label class="form-label fw-semibold small text-muted">Buscar Producto</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" name="q" placeholder="Buscar por nombre o descripción..." value="{{ query|default:'' }}" class="form-control border-start-0 ps-0">
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-4">
+                <label class="form-label fw-semibold small text-muted">Categoría</label>
+                <select name="categoria" class="form-select">
+                    <option value="">Todas las categorías</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat.id }}" {% if categoria_seleccionada|add:"0" == cat.id %}selected{% endif %}>{{ cat.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-funnel-fill"></i>
+                    <span>Filtrar</span>
+                </button>
+                {% if query or categoria_seleccionada %}
+                    <a href="{% url 'lista_productos' %}" class="btn btn-outline-secondary d-flex align-items-center justify-content-center">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabla de Productos -->
+    <div class="modern-card">
+        <div class="table-responsive">
+            <table class="table modern-table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in page_obj %}
+                    <tr>
+                        <td class="text-muted fw-semibold">#{{ producto.id }}</td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ producto.nombre }}</div>
+                            <small class="text-muted text-truncate d-inline-block" style="max-width: 250px;">{{ producto.descripcion|default:"Sin descripción" }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill fw-semibold">{{ producto.categoria.nombre }}</span>
+                        </td>
+                        <td class="fw-bold text-dark">${{ producto.precio|floatformat:0|intcomma }}</td>
+                        <td>
+                            {% if producto.stock == 0 %}
+                                <span class="text-danger fw-bold">Agotado</span>
+                            {% else %}
+                                <span class="fw-medium">{{ producto.stock }} uds</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if producto.activo %}
+                                <span class="badge-status badge-active">
+                                    <i class="bi bi-circle-fill" style="font-size: 6px;"></i> Activo
+                                </span>
+                            {% else %}
+                                <span class="badge-status badge-inactive">
+                                    <i class="bi bi-circle-fill" style="font-size: 6px;"></i> Inactivo
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'editar_producto' producto.id %}" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </a>
+                                <a href="{% url 'eliminar_producto' producto.id %}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-3 text-secondaryOpacity"></i>
+                            <span>No se encontraron productos en el catálogo.</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Paginación -->
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-4" aria-label="Navegación de catálogo">
+        <ul class="pagination justify-content-center gap-1">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-3 text-dark bg-white shadow-sm" href="?page=1{% if query %}&q={{ query }}{% endif %}{% if categoria_seleccionada %}&categoria={{ categoria_seleccionada }}{% endif %}" aria-label="Primera">
+                        <span aria-hidden="true">&laquo;&laquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-3 text-dark bg-white shadow-sm" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if categoria_seleccionada %}&categoria={{ categoria_seleccionada }}{% endif %}" aria-label="Anterior">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item disabled">
+                <span class="page-link border-0 rounded-3 bg-light text-dark fw-bold shadow-sm">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-3 text-dark bg-white shadow-sm" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if categoria_seleccionada %}&categoria={{ categoria_seleccionada }}{% endif %}" aria-label="Siguiente">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-3 text-dark bg-white shadow-sm" href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{ query }}{% endif %}{% if categoria_seleccionada %}&categoria={{ categoria_seleccionada }}{% endif %}" aria-label="Última">
+                        <span aria-hidden="true">&raquo;&raquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
+
